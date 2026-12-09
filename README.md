@@ -1,33 +1,29 @@
-# Predicción electoral — Segunda vuelta presidencial Perú 2026
+# Peru 2026 Presidential Runoff — Election Forecast
 
-Análisis predictivo del resultado de la segunda vuelta (Keiko Fujimori vs. Roberto Sánchez) a partir del
-cómputo parcial de la ONPE (95.70 % de actas, 09/06/2026) y de conteos rápidos (Datum, Ipsos).
+Forecast of the 2026 runoff (Keiko Fujimori vs. Roberto Sánchez) from the **partial official count (ONPE, 95.70% of tally sheets)**
+and quick counts (Datum, Ipsos).
 
-## Qué hace
-- **Proyección del cómputo**: regresión sobre la evolución temporal del conteo nacional, con intervalo de predicción.
-- **Voto en el exterior por país**: modelo desagregado (Argentina, Chile, EE. UU., Europa…) con datos ONPE 2021 y parciales 2026, y tres escenarios.
-- **Simulación Monte Carlo** de dos componentes (voto doméstico σ = 2 %, exterior σ = 4.5 %) para estimar la probabilidad de victoria.
-- **Análisis de sensibilidad** y comparación con los conteos rápidos (back-cálculo del voto exterior implícito).
-- **Análisis regional** de los resultados y de las variables asociadas al voto.
+## Methods
+- **Count projection:** regression on the time evolution of the national count, with prediction intervals.
+- **Overseas vote by country:** disaggregated model (Argentina, Chile, USA, Europe…) using 2021 results and partial 2026 data, under three scenarios.
+- **Two-component Monte Carlo simulation** (domestic σ = 2%, overseas σ = 4.5%) to estimate the probability of winning.
+- **Sensitivity analysis** and back-calculation of the overseas vote implied by the quick counts.
+- **Regional analysis** of results and associated variables.
 
-## Contenido
-| Archivo | Descripción |
+## Contents
+| File | Description |
 |---|---|
-| `analisis_electoral_integrado_peru2026.ipynb` | Notebook principal, integra todos los módulos |
-| `prediccion_electoral_peru_2026.ipynb` | Primera versión: proyección y Monte Carlo |
-| `voto_exterior_peru_2026.ipynb` | Módulo de voto exterior por país |
-| `datos_temporales_onpe.csv`, `datos_regionales_onpe.csv` | Datos de entrada (ONPE) |
-| `simulaciones_montecarlo.csv` | Resultado de las simulaciones |
-| `*.png` | Figuras generadas |
+| `analisis_electoral_integrado_peru2026.ipynb` | Main notebook (all modules) |
+| `prediccion_electoral_peru_2026.ipynb` | First version: projection + Monte Carlo |
+| `voto_exterior_peru_2026.ipynb` | Overseas vote module |
+| `*.csv` | ONPE input data and simulation output |
+| `*.png` | Charts |
 
-## Ejecutar
-```bash
-pip install -r requirements.txt
-jupyter lab analisis_electoral_integrado_peru2026.ipynb
-```
+## Limitations
+Built on partial data (only ~4% of overseas tables were counted at the time). It is an exercise in uncertainty modeling, not an official forecast.
 
-## Limitaciones
-El análisis usa datos parciales (solo ~4 % de las mesas del exterior estaban contabilizadas). Es un ejercicio
-de modelado de incertidumbre, no un pronóstico oficial. Detalle en la sección *Notas metodológicas* de cada notebook.
+## Stack
+Python · pandas · NumPy · SciPy · scikit-learn · matplotlib · seaborn
 
-**Stack:** Python · pandas · NumPy · SciPy · scikit-learn · matplotlib · seaborn
+---
+*Code comments, notebooks and reports are in Spanish. Spanish documentation: [README.es.md](README.es.md).*
